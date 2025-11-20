@@ -1,0 +1,772 @@
+/**
+ * TRINI AUTO CHESS - UI COMPONENTS
+ * Mobile-Optimized Interface Elements
+ */
+
+/* ==================== TOP BAR (STATS) ==================== */
+.top-bar {
+    position: sticky;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(10px);
+    padding: var(--spacing-md);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-md);
+    box-shadow: var(--shadow-md);
+    z-index: var(--z-ui);
+    border-bottom: 2px solid rgba(251, 191, 36, 0.2);
+}
+
+.stat-group {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+/* ==================== HEALTH BAR ==================== */
+.health-container {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.stat-label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--color-accent-yellow);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.health-bar-wrapper {
+    position: relative;
+    width: 120px;
+    height: 12px;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.health-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #22c55e, #84cc16);
+    transition: width var(--transition-normal);
+    position: relative;
+    border-radius: var(--radius-full);
+    box-shadow: 0 0 10px rgba(34, 197, 94, 0.5);
+}
+
+/* Animated shine effect */
+.health-bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.4),
+        transparent
+    );
+    animation: health-shine 3s infinite;
+}
+
+@keyframes health-shine {
+    to { left: 100%; }
+}
+
+.health-value {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-light);
+    min-width: 40px;
+    text-align: right;
+}
+
+/* Health States */
+.health-bar.medium {
+    background: linear-gradient(90deg, #eab308, #f59e0b);
+    box-shadow: 0 0 10px rgba(234, 179, 8, 0.5);
+}
+
+.health-bar.low {
+    background: linear-gradient(90deg, #ef4444, #dc2626);
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+    animation: pulse-health-low 1s ease-in-out infinite;
+}
+
+@keyframes pulse-health-low {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+/* ==================== RESOURCES (GOLD & MANA) ==================== */
+.resources {
+    gap: var(--spacing-md);
+}
+
+.resource {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    background: rgba(0, 0, 0, 0.3);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.resource i {
+    font-size: 1.25rem;
+}
+
+.resource.gold i {
+    color: var(--color-accent-yellow);
+}
+
+.resource.mana i {
+    color: var(--color-accent-teal);
+}
+
+.resource-value {
+    font-family: var(--font-mono);
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--color-light);
+    min-width: 30px;
+    text-align: right;
+}
+
+/* Gold gain animation */
+.resource.gold .resource-value.gain {
+    animation: gold-pulse 0.5s ease-out;
+}
+
+@keyframes gold-pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); color: var(--color-accent-yellow); text-shadow: 0 0 10px var(--color-accent-yellow); }
+    100% { transform: scale(1); }
+}
+
+/* ==================== ROUND INFO ==================== */
+.round-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    background: rgba(0, 0, 0, 0.3);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.round-label {
+    font-size: 0.625rem;
+    color: var(--color-accent-teal);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.round-value {
+    font-family: var(--font-mono);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-light);
+}
+
+/* ==================== BOTTOM BAR (SHOP) ==================== */
+.bottom-bar {
+    position: sticky;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(15, 23, 42, 0.98);
+    backdrop-filter: blur(10px);
+    padding: var(--spacing-md);
+    padding-bottom: calc(var(--spacing-md) + env(safe-area-inset-bottom));
+    box-shadow: 0 -4px 6px -1px rgba(0, 0, 0, 0.4);
+    z-index: var(--z-ui);
+    border-top: 2px solid rgba(251, 191, 36, 0.2);
+}
+
+.shop-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-sm);
+}
+
+.shop-header h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-accent-teal);
+}
+
+.shop-actions {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+/* ==================== SHOP UNITS ==================== */
+.shop-units {
+    display: flex;
+    gap: var(--spacing-sm);
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: var(--spacing-sm) 0;
+    margin-bottom: var(--spacing-sm);
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.shop-units::-webkit-scrollbar {
+    display: none;
+}
+
+.unit-card {
+    flex: 0 0 auto;
+    width: 80px;
+    background: var(--color-bg-secondary);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-sm);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-xs);
+    cursor: pointer;
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    border: 2px solid transparent;
+    scroll-snap-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.unit-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+}
+
+/* Tier-based card borders */
+.unit-card.tier-common::before { background: var(--color-tier-common); }
+.unit-card.tier-uncommon::before { background: var(--color-tier-uncommon); }
+.unit-card.tier-rare::before { background: var(--color-tier-rare); }
+.unit-card.tier-epic::before { background: var(--color-tier-epic); }
+.unit-card.tier-legendary::before { 
+    background: linear-gradient(90deg, var(--color-tier-legendary), var(--color-accent-yellow));
+    animation: legendary-shine 2s ease-in-out infinite;
+}
+
+@keyframes legendary-shine {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+.unit-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+.unit-card:active {
+    transform: translateY(-2px) scale(0.98);
+}
+
+.unit-card-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.75rem;
+    margin-bottom: var(--spacing-xs);
+}
+
+/* Type-based icon backgrounds */
+.unit-card-icon.type-fire { 
+    background: radial-gradient(circle, rgba(249, 115, 22, 0.2), transparent);
+    border: 2px solid var(--color-fire);
+}
+.unit-card-icon.type-water { 
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.2), transparent);
+    border: 2px solid var(--color-water);
+}
+.unit-card-icon.type-grass { 
+    background: radial-gradient(circle, rgba(34, 197, 94, 0.2), transparent);
+    border: 2px solid var(--color-grass);
+}
+.unit-card-icon.type-electric { 
+    background: radial-gradient(circle, rgba(234, 179, 8, 0.2), transparent);
+    border: 2px solid var(--color-electric);
+}
+.unit-card-icon.type-psychic { 
+    background: radial-gradient(circle, rgba(168, 85, 247, 0.2), transparent);
+    border: 2px solid var(--color-psychic);
+}
+
+.unit-card-name {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-light);
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+}
+
+.unit-card-cost {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--color-accent-yellow);
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.unit-card.sold-out {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+/* ==================== BUTTONS ==================== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-family: var(--font-primary);
+    font-size: 0.875rem;
+    font-weight: 600;
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+    box-shadow: var(--shadow-sm);
+    white-space: nowrap;
+    min-height: 44px;
+    touch-action: manipulation;
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--color-accent-yellow), var(--color-accent-orange));
+    color: var(--color-bg-primary);
+}
+
+.btn-primary:hover {
+    box-shadow: var(--shadow-glow);
+}
+
+.btn-secondary {
+    background: var(--color-bg-tertiary);
+    color: var(--color-light);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-secondary:hover {
+    background: rgba(100, 116, 139, 0.8);
+}
+
+.btn-danger {
+    background: var(--color-health-low);
+    color: var(--color-light);
+}
+
+.btn-reroll,
+.btn-level {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    font-size: 0.75rem;
+    min-height: 36px;
+}
+
+.btn-large {
+    padding: var(--spacing-md) var(--spacing-xl);
+    font-size: 1rem;
+    min-height: 56px;
+}
+
+.btn-battle {
+    width: 100%;
+    font-size: 1rem;
+    background: linear-gradient(135deg, var(--color-accent-teal), #0d9488);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* ==================== TITLE BUTTON (START) ==================== */
+.btn-start {
+    padding: var(--spacing-lg) var(--spacing-xl);
+    font-size: 1.125rem;
+    border-radius: var(--radius-full);
+    box-shadow: 0 0 24px rgba(251, 191, 36, 0.35);
+    animation: pulse-glow 1.8s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 12px rgba(251, 191, 36, 0.25); transform: translateZ(0) scale(1); }
+    50% { box-shadow: 0 0 28px rgba(251, 191, 36, 0.6); transform: translateZ(0) scale(1.04); }
+}
+
+/* ==================== BATTLE STATS BAR ==================== */
+.battle-stats-bar {
+    position: sticky;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(10px);
+    padding: var(--spacing-md);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-md);
+    box-shadow: var(--shadow-md);
+    z-index: var(--z-ui);
+}
+
+.player-info,
+.opponent-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+}
+
+.opponent-info {
+    align-items: flex-end;
+}
+
+.player-name {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-light);
+}
+
+.mini-health-bar {
+    width: 100%;
+    max-width: 120px;
+    height: 6px;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.mini-health {
+    height: 100%;
+    background: var(--color-accent-teal);
+    transition: width var(--transition-normal);
+}
+
+.mini-health.opponent {
+    background: var(--color-health-low);
+}
+
+.battle-timer {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    font-family: var(--font-mono);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-accent-yellow);
+}
+
+/* ==================== BATTLE CONTROLS ==================== */
+.battle-controls {
+    position: sticky;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(10px);
+    padding: var(--spacing-md);
+    padding-bottom: calc(var(--spacing-md) + env(safe-area-inset-bottom));
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-md);
+    box-shadow: 0 -4px 6px -1px rgba(0, 0, 0, 0.4);
+    z-index: var(--z-ui);
+}
+
+/* ==================== RESULT MODAL ==================== */
+.result-modal {
+    background: var(--color-bg-secondary);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-xl);
+    max-width: 400px;
+    width: 90%;
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-lg);
+    border: 2px solid rgba(251, 191, 36, 0.3);
+}
+
+.result-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    animation: result-appear 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes result-appear {
+    0% { transform: scale(0) rotate(-180deg); opacity: 0; }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.result-icon.victory {
+    background: radial-gradient(circle, rgba(251, 191, 36, 0.3), transparent);
+    color: var(--color-accent-yellow);
+    box-shadow: 0 0 30px rgba(251, 191, 36, 0.5);
+}
+
+.result-icon.defeat {
+    background: radial-gradient(circle, rgba(239, 68, 68, 0.3), transparent);
+    color: var(--color-health-low);
+    box-shadow: 0 0 30px rgba(239, 68, 68, 0.5);
+}
+
+.result-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-light);
+    text-align: center;
+}
+
+.result-stats {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.result-stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-sm);
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: var(--radius-md);
+}
+
+.result-stat .stat-label {
+    color: var(--color-light);
+    opacity: 0.8;
+}
+
+.result-stat .stat-value {
+    font-family: var(--font-mono);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-accent-yellow);
+}
+
+/* ==================== OPPONENT STATUS ==================== */
+.opponent-status {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-sm) var(--spacing-md);
+    margin: var(--spacing-sm) var(--spacing-md);
+    box-shadow: var(--shadow-sm);
+}
+
+.opponent-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-xs);
+}
+
+.opponent-label {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--color-health-low);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.opponent-stats {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-md);
+    flex-wrap: wrap;
+}
+
+.opponent-health,
+.opponent-resource,
+.opponent-round {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.opponent-resource.gold i {
+    color: var(--color-accent-yellow);
+    font-size: 1rem;
+}
+
+.opponent-round {
+    background: rgba(0, 0, 0, 0.3);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-md);
+}
+
+/* ==================== READY STATUS ==================== */
+.battle-ready-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.ready-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-xs);
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: var(--radius-md);
+    font-size: 0.875rem;
+}
+
+.ready-label {
+    font-family: var(--font-primary);
+    font-weight: 600;
+    color: var(--color-light);
+}
+
+.ready-text {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--color-health-low);
+}
+
+.ready-text.ready {
+    color: var(--color-health-high);
+}
+
+/* ==================== MATCHMAKING PANEL ==================== */
+.matchmaking-panel {
+    margin-top: var(--spacing-lg);
+    background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg) var(--spacing-xl);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: var(--shadow-lg);
+}
+
+.matchmaking-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    font-family: var(--font-primary);
+    color: var(--color-accent-teal);
+    text-align: center;
+}
+
+.room-input-group input {
+    width: 100%;
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--color-bg-secondary);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: var(--radius-md);
+    color: var(--color-light);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    outline: none;
+    transition: border var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.room-input-group input:focus {
+    border-color: var(--color-accent-teal);
+    box-shadow: 0 0 0 2px rgba(20,184,166,0.3);
+}
+
+.matchmaking-actions {
+    display: flex;
+    gap: var(--spacing-sm);
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.matchmaking-status {
+    min-height: 24px;
+    font-size: 0.75rem;
+    font-family: var(--font-mono);
+    color: var(--color-accent-yellow);
+    text-align: center;
+}
+
+.matchmaking-panel .btn-secondary,
+.matchmaking-panel .btn-primary {
+    flex: 1 1 160px;
+}
+
+/* ==================== MOBILE OPTIMIZATIONS ==================== */
+@media (max-width: 480px) {
+    .top-bar,
+    .bottom-bar {
+        padding: var(--spacing-sm);
+    }
+    
+    .health-bar-wrapper {
+        width: 80px;
+    }
+    
+    .unit-card {
+        width: 70px;
+    }
+    
+    .result-modal {
+        padding: var(--spacing-lg);
+    }
+    
+    .result-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 2rem;
+    }
+    
+    .result-title {
+        font-size: 1.5rem;
+    }
+    
+    .matchmaking-panel {
+        padding: var(--spacing-md) var(--spacing-lg);
+    }
+}

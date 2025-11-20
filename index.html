@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="description" content="Mobile-first Auto Chess Game - Strategic PvP battles">
+    <title>Trini Auto Chess</title>
+    
+    <!-- Google Fonts: Inter (UI) + Roboto Mono (Stats/Damage) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Material Symbols Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Custom Stylesheets -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/ui-components.css">
+</head>
+<body>
+    <!-- Game Container -->
+    <div id="game-container" class="game-container">
+        
+        <!-- Screen 0: Title Screen -->
+        <div id="title-screen" class="screen active">
+            <div class="title-content">
+                <h1 class="game-title">Trini Auto Chess</h1>
+                <button id="start-game-btn" class="btn btn-primary btn-start">
+                    <i class="fas fa-play"></i>
+                    Start
+                </button>
+                <div id="matchmaking" class="matchmaking-panel hidden">
+                    <h2 class="matchmaking-title">Matchmaking</h2>
+                    <div class="room-input-group">
+                        <input id="room-id-input" type="text" placeholder="Room ID" maxlength="24" />
+                    </div>
+                    <div class="matchmaking-actions">
+                        <button id="create-room-btn" class="btn btn-secondary">
+                            <i class="fas fa-plus"></i>
+                            Create Room
+                        </button>
+                        <button id="join-room-btn" class="btn btn-primary">
+                            <i class="fas fa-sign-in-alt"></i>
+                            Join Room
+                        </button>
+                    </div>
+                    <div id="matchmaking-status" class="matchmaking-status"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Screen 1: Lobby/Shop Screen -->
+        <div id="lobby-screen" class="screen">
+            <!-- Top Bar: Player Stats -->
+            <div class="top-bar">
+                <div class="stat-group">
+                    <div class="health-container">
+                        <span class="stat-label">HP</span>
+                        <div class="health-bar-wrapper">
+                            <div class="health-bar" id="player-health" style="width: 100%"></div>
+                        </div>
+                        <span class="health-value" id="health-value">100</span>
+                    </div>
+                </div>
+                
+                <div class="stat-group resources">
+                    <div class="resource gold">
+                        <i class="fas fa-coins"></i>
+                        <span class="resource-value" id="gold-value">10</span>
+                    </div>
+                    <div class="resource mana">
+                        <i class="fas fa-flask"></i>
+                        <span class="resource-value" id="mana-value">0</span>
+                    </div>
+                </div>
+                
+                <div class="stat-group">
+                    <div class="round-info">
+                        <span class="round-label">Round</span>
+                        <span class="round-value" id="round-value">1</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Opponent Status (Multiplayer) -->
+            <div id="opponent-status" class="opponent-status hidden">
+                <div class="opponent-header">
+                    <span class="opponent-label">Opponent</span>
+                </div>
+                <div class="opponent-stats">
+                    <div class="opponent-health">
+                        <span class="stat-label">HP</span>
+                        <div class="health-bar-wrapper">
+                            <div class="health-bar" id="opponent-health" style="width: 100%"></div>
+                        </div>
+                        <span class="health-value" id="opponent-health-value">100</span>
+                    </div>
+                    <div class="opponent-resource gold">
+                        <i class="fas fa-coins"></i>
+                        <span class="resource-value" id="opponent-gold-value">10</span>
+                    </div>
+                    <div class="opponent-round">
+                        <span class="round-label">Round</span>
+                        <span class="round-value" id="opponent-round-value">1</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Center: 8x8 Placement Board -->
+            <div class="board-container">
+                <div class="board-header">
+                    <h2>Your Army</h2>
+                    <span class="unit-count"><span id="unit-count">0</span>/8</span>
+                </div>
+                <div id="placement-board" class="game-board"></div>
+            </div>
+            
+            <!-- Bottom Bar: Shop -->
+            <div class="bottom-bar">
+                <div class="shop-header">
+                    <h3>Shop</h3>
+                    <div class="shop-actions">
+                        <button class="btn btn-reroll" id="reroll-btn">
+                            <i class="fas fa-sync-alt"></i>
+                            <span>Reroll (2g)</span>
+                        </button>
+                        <button class="btn btn-level" id="level-btn">
+                            <i class="fas fa-level-up-alt"></i>
+                            <span>Level <span id="player-level">1</span></span>
+                        </button>
+                    </div>
+                </div>
+                <div class="shop-units" id="shop-units">
+                    <!-- Shop units will be dynamically generated -->
+                </div>
+                <div class="battle-ready-section">
+                    <div id="ready-status" class="ready-status hidden">
+                        <span class="ready-label">Opponent:</span>
+                        <span id="opponent-ready-text" class="ready-text">Not Ready</span>
+                    </div>
+                    <button class="btn btn-primary btn-battle" id="start-battle-btn">
+                        <i class="fas fa-swords"></i>
+                        Start Battle
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Screen 2: Battle Arena -->
+        <div id="battle-screen" class="screen">
+            <!-- Battle Stats Bar -->
+            <div class="battle-stats-bar">
+                <div class="player-info">
+                    <span class="player-name">You</span>
+                    <div class="mini-health-bar">
+                        <div class="mini-health" id="battle-player-health" style="width: 100%"></div>
+                    </div>
+                </div>
+                
+                <div class="battle-timer">
+                    <i class="fas fa-clock"></i>
+                    <span id="battle-timer">30</span>
+                </div>
+                
+                <div class="opponent-info">
+                    <span class="player-name">Opponent</span>
+                    <div class="mini-health-bar">
+                        <div class="mini-health opponent" id="battle-opponent-health" style="width: 100%"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Battle Board (8x8 Grid) -->
+            <div class="battle-container">
+                <div class="battlefield">
+                    <div class="field-divider">
+                        <span class="divider-line"></span>
+                        <span class="divider-text">VS</span>
+                    </div>
+                    <div id="battle-board" class="battle-board"></div>
+                </div>
+            </div>
+            
+            <!-- Battle Controls -->
+            <div class="battle-controls">
+                <button class="btn btn-secondary" id="speed-toggle">
+                    <i class="fas fa-forward"></i>
+                    <span>2x Speed</span>
+                </button>
+                <button class="btn btn-danger" id="forfeit-btn">
+                    <i class="fas fa-flag"></i>
+                    <span>Forfeit</span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Screen 3: Result Screen (Overlay) -->
+        <div id="result-screen" class="screen overlay">
+            <div class="result-modal">
+                <div class="result-icon" id="result-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <h2 class="result-title" id="result-title">Victory!</h2>
+                <div class="result-stats">
+                    <div class="result-stat">
+                        <span class="stat-label">Damage Dealt</span>
+                        <span class="stat-value" id="damage-dealt">0</span>
+                    </div>
+                    <div class="result-stat">
+                        <span class="stat-label">Units Survived</span>
+                        <span class="stat-value" id="units-survived">0</span>
+                    </div>
+                    <div class="result-stat">
+                        <span class="stat-label">Gold Earned</span>
+                        <span class="stat-value" id="gold-earned">+5</span>
+                    </div>
+                </div>
+                <button class="btn btn-primary btn-large" id="continue-btn">
+                    <i class="fas fa-arrow-right"></i>
+                    Continue
+                </button>
+            </div>
+        </div>
+        
+    </div>
+    
+    <!-- Floating Damage Numbers Container -->
+    <div id="damage-container" class="damage-container"></div>
+    
+    <!-- VFX Effects Container -->
+    <div id="vfx-container" class="vfx-container"></div>
+    
+    <!-- Game Scripts -->
+        <!-- Firebase SDK (v8 compat) -->
+        <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+        <!-- Firebase Configuration (PLACEHOLDERS - REPLACE WITH REAL VALUES) -->
+        <script>
+            var firebaseConfig = {
+                apiKey: "YOUR_API_KEY",
+                authDomain: "YOUR_AUTH_DOMAIN",
+                projectId: "YOUR_PROJECT_ID",
+                storageBucket: "YOUR_STORAGE_BUCKET",
+                messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+                appId: "YOUR_APP_ID"
+            };
+            if (window.firebase) {
+                firebase.initializeApp(firebaseConfig);
+            }
+        </script>
+    <script src="js/game-state.js"></script>
+    <script src="js/networking.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

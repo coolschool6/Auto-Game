@@ -1,0 +1,861 @@
+/**
+ * TRINI AUTO CHESS - CORE STYLES
+ * Mobile-First Design with Clean, Abstract Aesthetics
+ * 
+ * Asset Sources:
+ * - Background Patterns: https://heropatterns.com (Jigsaw, Hexagons)
+ * - CSS3 Patterns: https://lea.verou.me/css3patterns (Carbon, Checkerboard)
+ * - Subtle Patterns: https://subtlepatterns.com (Dark Geometric)
+ * - Material Symbols: https://fonts.google.com/icons
+ * - Game Icons: https://game-icons.net
+ */
+
+/* ==================== CSS VARIABLES ==================== */
+:root {
+    /* Colors - Dark Theme with Bright Accents */
+    --color-bg-primary: #0f172a;
+    --color-bg-secondary: #1e293b;
+    --color-bg-tertiary: #334155;
+    --color-accent-yellow: #fbbf24;
+    --color-accent-teal: #14b8a6;
+    --color-accent-orange: #f97316;
+    
+    /* Health/Status Colors */
+    --color-health-high: #22c55e;
+    --color-health-medium: #eab308;
+    --color-health-low: #ef4444;
+    
+    /* Element Type Colors */
+    --color-fire: #f97316;
+    --color-water: #3b82f6;
+    --color-grass: #22c55e;
+    --color-electric: #eab308;
+    --color-psychic: #a855f7;
+    --color-dark: #64748b;
+    --color-light: #f1f5f9;
+    
+    /* Rarity/Tier Colors */
+    --color-tier-common: #94a3b8;
+    --color-tier-uncommon: #22c55e;
+    --color-tier-rare: #3b82f6;
+    --color-tier-epic: #a855f7;
+    --color-tier-legendary: #f59e0b;
+    
+    /* Typography */
+    --font-primary: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-mono: 'Roboto Mono', 'Courier New', monospace;
+    
+    /* Spacing */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+    
+    /* Border Radius */
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-full: 9999px;
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+    --shadow-glow: 0 0 20px rgba(251, 191, 36, 0.4);
+    
+    /* Z-Index Layers */
+    --z-board: 1;
+    --z-units: 10;
+    --z-ui: 100;
+    --z-modal: 1000;
+    --z-vfx: 500;
+    --z-damage: 600;
+    
+    /* Transitions */
+    --transition-fast: 0.15s ease-out;
+    --transition-normal: 0.3s ease-out;
+    --transition-slow: 0.5s ease-out;
+}
+
+/* ==================== GLOBAL RESET ==================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: var(--font-primary);
+    background: var(--color-bg-primary);
+    color: var(--color-light);
+    overflow: hidden;
+    height: 100vh;
+    height: 100dvh;
+    width: 100vw;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+/* ==================== GAME CONTAINER ==================== */
+.game-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background: var(--color-bg-primary);
+    /* Abstract background pattern using CSS */
+    background-image: 
+        radial-gradient(circle at 20% 50%, rgba(20, 184, 166, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(251, 191, 36, 0.05) 0%, transparent 50%),
+        repeating-linear-gradient(
+            45deg,
+            transparent,
+            transparent 20px,
+            rgba(255, 255, 255, 0.02) 20px,
+            rgba(255, 255, 255, 0.02) 40px
+        );
+}
+
+/* ==================== SCREEN MANAGEMENT ==================== */
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transition-normal);
+    display: flex;
+    flex-direction: column;
+}
+
+.screen.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* ==================== TITLE SCREEN ==================== */
+#title-screen {
+    background: linear-gradient(180deg, #0b1222 0%, var(--color-bg-primary) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#title-screen .title-content {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xl);
+    padding: var(--spacing-xl);
+}
+
+.game-title {
+    font-family: var(--font-primary);
+    font-weight: 800;
+    font-size: clamp(2.25rem, 8vw, 4rem);
+    letter-spacing: 0.02em;
+    color: var(--color-light);
+    text-shadow: 0 4px 24px rgba(251, 191, 36, 0.2);
+}
+
+.screen.overlay {
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(10px);
+    z-index: var(--z-modal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ==================== 8x8 GAME BOARD ==================== */
+.board-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: var(--spacing-md);
+    overflow: hidden;
+}
+
+.board-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-sm);
+}
+
+.board-header h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-accent-yellow);
+}
+
+.unit-count {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    color: var(--color-accent-teal);
+    font-weight: 700;
+}
+
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 2px;
+    max-width: min(90vw, 600px);
+    margin: 0 auto;
+    aspect-ratio: 1;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 2px;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+}
+
+.cell {
+    aspect-ratio: 1;
+    background: var(--color-bg-secondary);
+    border-radius: var(--radius-sm);
+    position: relative;
+    cursor: pointer;
+    transition: background var(--transition-fast);
+    /* Abstract pattern + subtle grid */
+    background-image:
+        radial-gradient(circle at 30% 30%, rgba(20, 184, 166, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 70% 70%, rgba(251, 191, 36, 0.04) 0%, transparent 50%),
+        linear-gradient(45deg, rgba(255, 255, 255, 0.02) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(255, 255, 255, 0.02) 25%, transparent 25%);
+    background-size: 120% 120%, 120% 120%, 20px 20px, 20px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.cell:hover {
+    background-color: rgba(251, 191, 36, 0.1);
+}
+
+.cell.occupied {
+    background: rgba(251, 191, 36, 0.05);
+}
+
+.cell.highlighted {
+    background: rgba(20, 184, 166, 0.2);
+    box-shadow: inset 0 0 0 2px var(--color-accent-teal);
+    animation: pulse-highlight 1s ease-in-out infinite;
+}
+
+@keyframes pulse-highlight {
+    0%, 100% { box-shadow: inset 0 0 0 2px var(--color-accent-teal); }
+    50% { box-shadow: inset 0 0 0 2px rgba(20, 184, 166, 0.4); }
+}
+
+/* ==================== UNITS ON BOARD ==================== */
+.unit {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    height: 80%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    cursor: grab;
+    transition: transform var(--transition-fast);
+    z-index: var(--z-units);
+}
+
+.unit:active {
+    cursor: grabbing;
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+.unit-icon {
+    font-size: 2.25rem;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+}
+
+/* Unit Type Borders */
+.unit.type-fire { 
+    background: radial-gradient(circle, rgba(249, 115, 22, 0.3), transparent);
+    border: 3px solid var(--color-fire); 
+    box-shadow: 0 0 18px rgba(249, 115, 22, 0.55), 0 0 4px rgba(249, 115, 22, 0.35) inset;
+}
+.unit.type-water { 
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.3), transparent);
+    border: 3px solid var(--color-water); 
+    box-shadow: 0 0 18px rgba(59, 130, 246, 0.55), 0 0 4px rgba(59, 130, 246, 0.35) inset;
+}
+.unit.type-grass { 
+    background: radial-gradient(circle, rgba(34, 197, 94, 0.3), transparent);
+    border: 3px solid var(--color-grass); 
+    box-shadow: 0 0 18px rgba(34, 197, 94, 0.55), 0 0 4px rgba(34, 197, 94, 0.35) inset;
+}
+.unit.type-electric { 
+    background: radial-gradient(circle, rgba(234, 179, 8, 0.3), transparent);
+    border: 3px solid var(--color-electric); 
+    box-shadow: 0 0 18px rgba(234, 179, 8, 0.6), 0 0 4px rgba(234, 179, 8, 0.35) inset;
+}
+.unit.type-psychic { 
+    background: radial-gradient(circle, rgba(168, 85, 247, 0.3), transparent);
+    border: 3px solid var(--color-psychic); 
+    box-shadow: 0 0 18px rgba(168, 85, 247, 0.55), 0 0 4px rgba(168, 85, 247, 0.35) inset;
+}
+
+.unit.selected {
+    animation: unit-glow 0.8s ease-in-out infinite;
+    transform: translate(-50%, -50%) scale(1.15);
+}
+
+@keyframes unit-glow {
+    0%, 100% { box-shadow: 0 0 15px currentColor; }
+    50% { box-shadow: 0 0 25px currentColor, 0 0 35px currentColor; }
+}
+
+/* Unit Health Bar */
+.unit-health {
+    position: absolute;
+    bottom: -6px;
+    left: 10%;
+    right: 10%;
+    height: 4px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.unit-health-bar {
+    height: 100%;
+    background: var(--color-health-high);
+    transition: width var(--transition-normal);
+}
+
+.unit-health-bar.medium { background: var(--color-health-medium); }
+.unit-health-bar.low { 
+    background: var(--color-health-low);
+    animation: pulse-low-health 1s ease-in-out infinite;
+}
+
+@keyframes pulse-low-health {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+/* ==================== BATTLE BOARD ==================== */
+.battle-container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-md);
+    position: relative;
+}
+
+.battlefield {
+    position: relative;
+    max-width: min(90vw, 600px);
+    width: 100%;
+}
+
+.battle-board {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+    gap: 2px;
+    aspect-ratio: 1;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 2px;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+}
+
+.battle-board .cell {
+    background: var(--color-bg-secondary);
+}
+
+/* Player Side (Bottom 4 rows) */
+.battle-board .cell:nth-child(n+33) {
+    background: rgba(20, 184, 166, 0.05);
+}
+
+/* Opponent Side (Top 4 rows) */
+.battle-board .cell:nth-child(-n+32) {
+    background: rgba(239, 68, 68, 0.05);
+}
+
+/* Field Divider */
+.field-divider {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: var(--z-ui);
+    pointer-events: none;
+}
+
+.divider-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--color-accent-yellow) 20%,
+        var(--color-accent-yellow) 80%,
+        transparent
+    );
+    animation: pulse-divider 2s ease-in-out infinite;
+}
+
+@keyframes pulse-divider {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+
+.divider-text {
+    background: var(--color-bg-primary);
+    padding: var(--spacing-xs) var(--spacing-md);
+    border-radius: var(--radius-full);
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--color-accent-yellow);
+    border: 2px solid var(--color-accent-yellow);
+    z-index: 1;
+}
+
+/* ==================== FLOATING CONTAINERS ==================== */
+.damage-container,
+.vfx-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: var(--z-damage);
+}
+
+.vfx-container {
+    z-index: var(--z-vfx);
+}
+
+/* ==================== RESPONSIVE DESIGN ==================== */
+@media (min-width: 768px) {
+    .game-board,
+    .battle-board {
+        max-width: 600px;
+    }
+    
+    .board-container,
+    .battle-container {
+        padding: var(--spacing-lg);
+    }
+}
+
+@media (max-width: 480px) {
+    .game-board,
+    .battle-board {
+        gap: 1px;
+    }
+    
+    .unit-icon {
+        font-size: 1.5rem;
+    }
+}
+
+/* ==================== ACCESSIBILITY ==================== */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ==================== UTILITY CLASSES ==================== */
+.hidden { display: none !important; }
+.invisible { opacity: 0 !important; }
+.no-pointer { pointer-events: none !important; }
+
+/* Hardware Acceleration */
+.accelerated {
+    transform: translateZ(0);
+    will-change: transform;
+}
+
+/* ==================== CSS ANIMATIONS - DAMAGE NUMBERS ==================== */
+.damage-number {
+    position: absolute;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 1.5rem;
+    pointer-events: none;
+    z-index: var(--z-damage);
+    animation: float-damage 1s ease-out forwards;
+}
+
+.damage-number.physical {
+    color: #ff4545;
+    text-shadow: 
+        0 0 10px rgba(255, 69, 69, 0.8),
+        2px 2px 4px rgba(0, 0, 0, 0.9);
+}
+
+.damage-number.magic {
+    color: #a855f7;
+    text-shadow: 
+        0 0 10px rgba(168, 85, 247, 0.8),
+        2px 2px 4px rgba(0, 0, 0, 0.9);
+}
+
+.damage-number.heal {
+    color: #22c55e;
+    text-shadow: 
+        0 0 10px rgba(34, 197, 94, 0.8),
+        2px 2px 4px rgba(0, 0, 0, 0.9);
+}
+
+.damage-number.critical {
+    font-size: 2rem;
+    color: #ffd700;
+    text-shadow: 
+        0 0 15px rgba(255, 215, 0, 1),
+        3px 3px 6px rgba(0, 0, 0, 0.9);
+    animation: float-critical 1.2s ease-out forwards;
+}
+
+@keyframes float-damage {
+    0% {
+        transform: translateY(0) scale(0.5);
+        opacity: 0;
+    }
+    20% {
+        opacity: 1;
+        transform: translateY(-10px) scale(1.2);
+    }
+    100% {
+        transform: translateY(-60px) scale(1);
+        opacity: 0;
+    }
+}
+
+@keyframes float-critical {
+    0% {
+        transform: translateY(0) scale(0.3) rotate(-10deg);
+        opacity: 0;
+    }
+    15% {
+        opacity: 1;
+        transform: translateY(-15px) scale(1.4) rotate(5deg);
+    }
+    100% {
+        transform: translateY(-80px) scale(1) rotate(0deg);
+        opacity: 0;
+    }
+}
+
+/* ==================== ATTACK LINES ==================== */
+.attack-line {
+    position: absolute;
+    height: 3px;
+    transform-origin: left center;
+    pointer-events: none;
+    z-index: var(--z-vfx);
+    animation: shoot-line 0.4s ease-out forwards;
+}
+
+.attack-line.physical {
+    background: linear-gradient(90deg, 
+        transparent,
+        #ff6b6b 20%,
+        #ff6b6b 80%,
+        transparent
+    );
+    box-shadow: 0 0 10px #ff6b6b;
+}
+
+.attack-line.magic {
+    background: linear-gradient(90deg, 
+        transparent,
+        #a855f7 20%,
+        #a855f7 80%,
+        transparent
+    );
+    box-shadow: 0 0 10px #a855f7, 0 0 20px #a855f7;
+}
+
+.attack-line.laser {
+    background: linear-gradient(90deg,
+        transparent,
+        #00ff88,
+        transparent
+    );
+    box-shadow: 
+        0 0 5px #00ff88,
+        0 0 10px #00ff88,
+        0 0 20px #00ff88;
+    animation: laser-pulse 0.6s ease-in-out;
+}
+
+@keyframes shoot-line {
+    0% {
+        width: 0;
+        opacity: 1;
+    }
+    70% {
+        width: var(--line-length, 100px);
+        opacity: 1;
+    }
+    100% {
+        width: var(--line-length, 100px);
+        opacity: 0;
+    }
+}
+
+@keyframes laser-pulse {
+    0%, 100% { 
+        opacity: 0; 
+        transform: scaleY(1); 
+    }
+    20%, 80% { 
+        opacity: 1; 
+        transform: scaleY(1.5); 
+    }
+}
+
+/* ==================== VFX EFFECTS ==================== */
+/* Hit Impact */
+.hit-impact {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border: 3px solid #ff4545;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: impact-wave 0.5s ease-out forwards;
+}
+
+@keyframes impact-wave {
+    0% {
+        transform: scale(0.3);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(2);
+        opacity: 0;
+    }
+}
+
+/* Shield Block Effect */
+.shield-block {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, 
+        rgba(100, 200, 255, 0.4), 
+        transparent 70%
+    );
+    border: 2px solid #64c8ff;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: shield-flash 0.3s ease-out;
+}
+
+@keyframes shield-flash {
+    0%, 100% { 
+        opacity: 0; 
+        transform: scale(0.8); 
+    }
+    50% { 
+        opacity: 1; 
+        transform: scale(1.1); 
+    }
+}
+
+/* Fire Attack Screen Flash */
+.vfx-fire {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    animation: fire-flash 0.5s ease-out;
+}
+
+@keyframes fire-flash {
+    0%, 100% { 
+        box-shadow: inset 0 0 0 rgba(249, 115, 22, 0);
+    }
+    50% { 
+        box-shadow: inset 0 0 100px rgba(249, 115, 22, 0.6);
+    }
+}
+
+/* Electric Attack Screen Static */
+.vfx-electric {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    animation: electric-static 0.4s ease-out;
+}
+
+@keyframes electric-static {
+    0%, 100% { 
+        box-shadow: inset 0 0 0 rgba(234, 179, 8, 0);
+        opacity: 0;
+    }
+    25%, 75% { 
+        box-shadow: inset 0 0 80px rgba(234, 179, 8, 0.8);
+        opacity: 1;
+    }
+    50% {
+        box-shadow: inset 0 0 40px rgba(234, 179, 8, 0.4);
+    }
+}
+
+/* Heal Effect */
+.heal-effect {
+    position: absolute;
+    font-size: 1.25rem;
+    color: #22c55e;
+    pointer-events: none;
+    animation: heal-float 1.5s ease-out forwards;
+}
+
+.heal-effect::before {
+    content: '+';
+}
+
+@keyframes heal-float {
+    0% {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    20% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-40px);
+        opacity: 0;
+    }
+}
+
+/* Level Up Burst */
+.level-up-burst {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle,
+        rgba(255, 215, 0, 0.6),
+        transparent 60%
+    );
+    border-radius: 50%;
+    pointer-events: none;
+    animation: burst 0.6s ease-out forwards;
+}
+
+@keyframes burst {
+    0% {
+        transform: scale(0);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(3);
+        opacity: 0;
+    }
+}
+
+/* Death Fade */
+.death-fade {
+    animation: death-effect 1s ease-out forwards;
+}
+
+@keyframes death-effect {
+    0% {
+        opacity: 1;
+        filter: grayscale(0) blur(0);
+        transform: scale(1) rotate(0deg);
+    }
+    100% {
+        opacity: 0;
+        filter: grayscale(1) blur(2px);
+        transform: scale(0.8) rotate(-15deg);
+    }
+}
+
+/* Spawn Effect */
+.spawn-effect {
+    animation: spawn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes spawn {
+    0% {
+        transform: scale(0) rotate(180deg);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+/* Attack Charge Effect */
+.attack-charge {
+    animation: charge-up 0.8s ease-in-out;
+}
+
+@keyframes charge-up {
+    0%, 100% {
+        transform: scale(1);
+        filter: brightness(1);
+    }
+    50% {
+        transform: scale(1.2);
+        filter: brightness(1.5);
+    }
+}
+
+/* Stun Effect */
+.stunned {
+    animation: stun-shake 0.1s ease-in-out infinite;
+}
+
+@keyframes stun-shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-3px) rotate(-2deg); }
+    75% { transform: translateX(3px) rotate(2deg); }
+}
+
+/* Poison/DoT Effect */
+.poison-effect {
+    animation: poison-pulse 2s ease-in-out infinite;
+}
+
+@keyframes poison-pulse {
+    0%, 100% {
+        filter: brightness(1);
+    }
+    50% {
+        filter: brightness(0.7) hue-rotate(90deg);
+    }
+}
